@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Activity Command Center | مركز قيادة النشاط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);--txt:#E8ECF5;--dim:#8B94AB;--cyan:#22D3EE;--violet:#8B5CF6;--magenta:#E879F9;--green:#34D399;--amber:#FBBF24;--red:#F87171;--r:20px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter','Tajawal',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.14),transparent 60%),radial-gradient(800px 480px at 8% 110%,rgba(34,211,238,.10),transparent 60%),radial-gradient(600px 400px at 50% 50%,rgba(232,121,249,.05),transparent 70%);pointer-events:none;z-index:0}
+[lang-en]{font-family:'Inter','Tajawal',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 90px;position:relative;z-index:1}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 4px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--magenta));display:grid;place-items:center;font-size:22px;box-shadow:0 0 26px rgba(139,92,246,.45)}
+h1{font-size:19px;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12px;color:var(--dim);margin-top:2px}
+.sync{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;backdrop-filter:blur(12px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--dim);font:700 12px 'Inter','Tajawal';padding:8px 14px;cursor:pointer;transition:.25s}
+.lang button.on{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101c}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 4px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:10px 16px;font:600 13px 'Inter','Tajawal';cursor:pointer;transition:.25s;backdrop-filter:blur(10px)}
+.tab:hover{color:var(--txt);border-color:rgba(34,211,238,.4)}
+.tab.on{color:#fff;border:0;background:linear-gradient(120deg,rgba(34,211,238,.25),rgba(139,92,246,.3));box-shadow:0 0 20px rgba(139,92,246,.3),inset 0 0 0 1px rgba(139,92,246,.5)}
+.page{display:none;animation:fade .45s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;backdrop-filter:blur(14px);transition:.3s;position:relative;overflow:hidden}
+.card:hover{border-color:rgba(34,211,238,.35);box-shadow:0 8px 34px rgba(34,211,238,.12)}
+.kpi .num{font-size:34px;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .lbl{font-size:12.5px;color:var(--dim);margin-top:4px}
+.kpi .ic{position:absolute;top:14px;inset-inline-end:14px;font-size:20px;opacity:.85}
+h2.sec{font-size:15px;font-weight:700;margin:20px 4px 12px;color:var(--txt)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;border-radius:999px;padding:4px 11px}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-done{color:var(--green);background:rgba(52,211,153,.12)}
+.p-in-progress{color:var(--cyan);background:rgba(34,211,238,.12)}
+.p-waiting{color:var(--amber);background:rgba(251,191,36,.12)}
+.p-scheduled{color:var(--violet);background:rgba(139,92,246,.16)}
+.p-blocked{color:var(--red);background:rgba(248,113,113,.12)}
+.tl{position:relative;padding-inline-start:26px}
+.tl::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--violet),transparent)}
+.evt{position:relative;padding:10px 14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:13px}
+.evt::before{content:attr(data-ic);position:absolute;inset-inline-start:-26px;top:10px;width:18px;height:18px;font-size:11px;display:grid;place-items:center;background:#0d1424;border:1px solid var(--line);border-radius:50%}
+.evt .tm{font-size:11px;color:var(--dim);margin-top:4px}
+.proj .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin:12px 0;overflow:hidden}
+.proj .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.proj h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.proj .meta{font-size:12.5px;color:var(--dim);line-height:1.9;margin-top:6px}
+.proj .pct{font-size:13px;font-weight:800;color:var(--cyan)}
+.proj{cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.on{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(2,6,16,.7);backdrop-filter:blur(4px)}
+.drawer .panel{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(440px,92vw);background:#0B1120;border-inline-start:1px solid var(--line);padding:22px;overflow-y:auto;animation:slidein .35s ease}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+[dir="ltr"] .drawer .panel{animation-name:slideinl}
+@keyframes slideinl{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.drawer h3{font-size:16px;margin-bottom:14px}
+.ditem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:13px}
+.ditem .d{font-size:11px;color:var(--dim);margin-bottom:5px}
+.mmtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select,input.q{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 13px;font:500 13px 'Inter','Tajawal';outline:none}
+select:focus,input.q:focus{border-color:var(--cyan)}
+.mmstage{position:relative;height:560px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(600px 300px at 50% 40%,rgba(139,92,246,.07),transparent),rgba(255,255,255,.02);overflow:hidden;touch-action:none;cursor:grab}
+.mmstage:active{cursor:grabbing}
+#mmsvg{width:100%;height:100%}
+.mmnode{cursor:pointer}
+.mmnode circle{transition:.25s}
+.mmnode text{fill:var(--txt);font:600 12px 'Tajawal','Inter';text-anchor:middle;pointer-events:none}
+.mmnode .sub2{font-size:9.5px;fill:var(--dim)}
+.mmlink{stroke:rgba(139,92,246,.4);stroke-width:1.6;fill:none}
+.mmhint{position:absolute;bottom:10px;inset-inline-start:12px;font-size:11px;color:var(--dim);background:rgba(7,11,20,.7);padding:5px 10px;border-radius:9px;border:1px solid var(--line)}
+#mmdetail{position:absolute;top:12px;inset-inline-end:12px;width:min(280px,80%);background:rgba(11,17,32,.92);border:1px solid rgba(139,92,246,.4);border-radius:16px;padding:14px;font-size:12.5px;display:none;z-index:5;backdrop-filter:blur(10px);line-height:1.8}
+#mmdetail b{color:var(--cyan)}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.kcol{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:180px}
+.kcol h4{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;justify-content:space-between}
+.kcol h4 span{background:var(--card2);border-radius:8px;padding:1px 8px;font-size:11px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font-size:13px;transition:.25s}
+.kcard:hover{border-color:rgba(232,121,249,.4);box-shadow:0 4px 20px rgba(232,121,249,.1)}
+.kcard .vid{font-size:10.5px;color:var(--violet);font-weight:700}
+.kcard .src{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.6}
+.rights{font-size:10px;font-weight:700;border-radius:8px;padding:3px 8px;margin-top:8px;display:inline-block}
+.r-ok{color:var(--green);background:rgba(52,211,153,.12)}
+.r-check{color:var(--amber);background:rgba(251,191,36,.12)}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--dim);font-size:13px}
+.empty .big{font-size:30px;margin-bottom:8px}
+.rule{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px;font-size:13.5px;line-height:1.8;align-items:flex-start}
+.rule .n{min-width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04101c;font:800 12px 'Inter';display:grid;place-items:center}
+.rule .sn{font-size:10.5px;color:var(--dim)}
+table.log{width:100%;border-collapse:collapse;font-size:12.5px}
+table.log th{text-align:start;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0B1120}
+table.log td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;line-height:1.7}
+table.log tr:hover td{background:rgba(139,92,246,.05)}
+.logtools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.btn{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101c;border:0;border-radius:12px;padding:9px 16px;font:700 12.5px 'Inter','Tajawal';cursor:pointer;transition:.25s}
+.btn:hover{box-shadow:0 0 20px rgba(34,211,238,.4)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.02)}
+.note{font-size:11.5px;color:var(--dim);margin-top:18px;text-align:center;line-height:1.9}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi .num{font-size:27px}.mmstage{height:470px}table.log{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">⚡</div>
+    <div><h1 data-i="title"></h1><div class="sub" data-i="subtitle"></div></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <div class="sync"><span class="dot"></span><span data-i="synced"></span> <b id="synctime"></b></div>
+    <div class="lang"><button id="btnAr" onclick="setLang('ar')">عربي</button><button id="btnEn" onclick="setLang('en')">EN</button></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<section class="page" id="pg-overview">
+  <div class="grid kpis" id="kpis"></div>
+  <h2 class="sec" data-i="accounts"></h2>
+  <div class="grid" id="accounts" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:8px"></div>
+  <h2 class="sec" data-i="timeline"></h2>
+  <div class="tl" id="timeline"></div>
+</section>
+<section class="page" id="pg-projects">
+  <div class="grid" id="projgrid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+</section>
+<section class="page" id="pg-mindmap">
+  <div class="mmtools"><select id="mmsel" onchange="buildMap()"></select></div>
+  <div class="mmstage" id="mmstage">
+    <svg id="mmsvg"><g id="mmroot"></g></svg>
+    <div id="mmdetail"></div>
+    <div class="mmhint" data-i="mmhint"></div>
+  </div>
+</section>
+<section class="page" id="pg-videos">
+  <div class="kanban" id="kanban"></div>
+</section>
+<section class="page" id="pg-rules">
+  <div class="mmtools"><input class="q" id="ruleq" data-i-ph="search" oninput="renderRules()" style="flex:1;min-width:200px"></div>
+  <div id="rules"></div>
+</section>
+<section class="page" id="pg-log">
+  <div class="logtools">
+    <input class="q" id="logq" data-i-ph="search" oninput="renderLog()" style="flex:1;min-width:180px">
+    <select id="logstatus" onchange="renderLog()"></select>
+    <select id="logproj" onchange="renderLog()"></select>
+    <button class="btn" onclick="csv()" data-i="csv"></button>
+  </div>
+  <div class="tscroll"><table class="log"><thead><tr id="loghead"></tr></thead><tbody id="logbody"></tbody></table></div>
+</section>
+<div class="drawer" id="drawer"><div class="scrim" onclick="closeDrawer()"></div><div class="panel"><h3 id="dwtitle"></h3><div id="dwbody"></div></div></div>
+<div class="note" data-i="footnote"></div>
+</div>
+<script>
+const __EMBEDDED={"requests":[{"date":"2026-11-27","ar":"حصة رابع Unit 7 Lesson 5: عرض 55 دقيقة + لعبة Future Thinkers","en":"G4 Unit 7 Lesson 5: 55-min deck + Future Thinkers game","status":"done","project":"lessons","owner":"agent","notes_ar":"نسخة مصححة سلّمت","notes_en":"Corrected version delivered","links":[]},{"date":"2026-11-29","ar":"كروت اقتباس يومية بتصميم فخم بدون صورة، الساعة 6 مساء كل يوم","en":"Daily premium quote cards (no photo), every day 6 PM","status":"done","project":"quotes","owner":"agent","notes_ar":"تحوّلت لعادة يومية ثابتة","notes_en":"Became a daily recurring arrangement","links":[]},{"date":"2026-11-29","ar":"حصة خامس Gorilla Kingdom: عرض + فيديو قراءة + لعبة","en":"G5 Gorilla Kingdom: deck + read-along video + game","status":"done","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-11-30","ar":"دروس الاثنين على قالب المدرسة 55 دقيقة + أوراق عمل A/B/C","en":"Monday lessons on the school 55-min template + A/B/C worksheets","status":"done","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-01","ar":"نظام حضور الطلاب: نموذج ذاتي + ملخص يومي","en":"Student attendance system: self check-in form + daily summary","status":"done","project":"attendance","owner":"agent","notes_ar":"يعمل ويُستخدم فعلاً","notes_en":"Live and in real use","links":[]},{"date":"2026-12-01","ar":"خطة وفكرة مسابقة المعلم الملهم مع رابع أ","en":"Inspiring Teacher competition plan and idea with grade 4A","status":"done","project":"competition","owner":"agent","notes_ar":"الفكرة المختارة: بنك أسئلة الرابع أ الذكي","notes_en":"Chosen idea: Smart Quiz Bank","links":[]},{"date":"2026-12-01","ar":"مراجعات منتصف الترم: عروض + لعبتين بأسئلة الاختبار","en":"Midterm revision: decks + two games with the exam questions","status":"done","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-02","ar":"المشروع الاستراتيجي: قناة يوتيوب تعليمية بالذكاء الاصطناعي","en":"Strategic project: AI-produced English teaching YouTube channel","status":"in-progress","project":"wizzu","owner":"agent","notes_ar":"حزمة المرحلة 1 سلّمت: سوق + منافسون + خطة 90 يوم","notes_en":"Phase 1 packet delivered: market + competitors + 90-day plan","links":[]},{"date":"2026-12-03","ar":"عروض وألعاب أسبوع 6-10 ديسمبر لرابع وخامس (9 عروض + 9 ألعاب)","en":"Week Dec 6-10 decks and games for G4+G5 (9 decks + 9 games)","status":"done","project":"lessons","owner":"agent","notes_ar":"أُعيد تاريخها بعد تصحيح","notes_en":"Re-dated after a fix","links":[]},{"date":"2026-12-03","ar":"ملف أوراق عمل خامس للترم الثاني (16 ورقة) + بنك أسئلة + قاموس + إملاء","en":"G5 Semester-2 file: 16 worksheets + question bank + dictionary + dictation","status":"done","project":"worksheets","owner":"agent","notes_ar":"على درايف، نسخة منقّحة","notes_en":"On Drive, revised version","links":[]},{"date":"2026-12-05","ar":"نص الخطة الأسبوعية لكتابتها في دفاتر التحضير","en":"Weekly-plan text for the classroom plan books","status":"done","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-06","ar":"تقارير الدرجات: إضافة فصول خامس + تعديل الصياغة + تقرير موحد + إقرار وإقرار منهج","en":"Grades reports: add G5 classes, wording fix, one-file report, declarations","status":"done","project":"school-admin","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-07","ar":"تأسيس قناة ويزو كاملة بشكل مستقل: اسم وهوية وقنوات ومحتوى","en":"Found the Wizzu channel fully autonomously: name, identity, channels, content","status":"in-progress","project":"wizzu","owner":"agent","notes_ar":"لا شيء يدل عليه أو على المدرسة؛ كل الأدوات مجانية","notes_en":"Nothing identifying him or the school; free tools only","links":[]},{"date":"2026-12-07","ar":"تذكير بنشر إعلان إعادة اختبار الإنجليزي لأولياء الأمور 11 صباحاً","en":"Reminder to post the English re-exam notice to parents at 11 AM","status":"done","project":"school-admin","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"واجبات تفاعلية على المنصة: 5 أسئلة اختيارية لكل فصل على دروس الغد","en":"Interactive homework on the platform: 5 MCQ per class on tomorrow's lessons","status":"done","project":"exams","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"رسالة واتساب موحدة لواجبات رابع وخامس ترسل بعد الدوام","en":"One unified WhatsApp message for G4+G5 homework to send after school","status":"done","project":"exams","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"إعادة جدولة واجب Endangered Species وواجبات الغد","en":"Reschedule the Endangered Species and tomorrow's homework","status":"done","project":"exams","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"درجات إضافية متتابعة للطلاب المتميزين في الحضور والمشاركة والواجبات","en":"Progressive bonus grades for top students in attendance and participation","status":"in-progress","project":"exams","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"تجربة جودة Nexora AI في فيديو واحد","en":"Test Nexora AI quality in one video","status":"in-progress","project":"wizzu","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"باوربوينت حصص اليوم: فونكس رابع ودروس خامس + لينكات يوتيوب مساعدة","en":"Today's decks: G4 phonics and G5 lessons + helper YouTube links","status":"in-progress","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"برومبت صورة تعليمية إنجليزية لنطق -ed","en":"Prompt for an English educational image on -ed pronunciation","status":"done","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"لوحة تحكم Activity Command Center (هذه الصفحة)","en":"This Activity Command Center dashboard","status":"in-progress","project":"dashboard","owner":"agent","notes_ar":"ثنائية اللغة، وضع داكن، بيانات محلية","notes_en":"Bilingual, dark mode, local data","links":[]},{"date":"2026-12-08","ar":"التحقق من ظهور نسخ الاختبار الست للطلاب الساعة 3:02 وإصلاح أي مشكلة","en":"Verify all 6 exam copies are student-visible at 3:02 PM and fix any issue","status":"done","project":"exams","owner":"agent","notes_ar":"نُشرت نسخ رابع الأربع 3:02؛ نسخ خامس كانت ظاهرة من الصبح","notes_en":"The four G4 copies were published at 3:02; G5 copies were live since morning","links":[]},{"date":"2026-12-08","ar":"خطط دروس 45 دقيقة و55 دقيقة مع معناها بالعربي","en":"45-min and 55-min lesson plans with the Arabic meaning","status":"in-progress","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"لينكات لعبتين اليوم لإرسالها للطلاب","en":"Today's two game links to send to students","status":"in-progress","project":"lessons","owner":"agent","notes_ar":"","notes_en":"","links":[]},{"date":"2026-12-08","ar":"إغلاق حصة جوجل ميت للجميع الساعة 12:49","en":"Close the Google Meet class for everyone at 12:49","status":"in-progress","project":"school-admin","owner":"agent","notes_ar":"الإغلاق من جهازه لم يتأكد","notes_en":"Closing from his device, not confirmed","links":[]},{"date":"2026-12-08","ar":"فحص هل الطلاب حلوا الواجبات وهل هي متاحة فعلاً","en":"Check whether students solved the homework and it is actually available","status":"in-progress","project":"exams","owner":"agent","notes_ar":"","notes_en":"","links":[]}],"instructions":[{"ar":"كرت اقتباس جديد كل يوم الساعة 6 مساء (عربي + إنجليزي، بدون صورته، خطوط Wingx وPoppins)","en":"New quote card every day at 6 PM (Arabic + English versions, no photo, Wingx and Poppins fonts)","since":"2026-11-29"},{"ar":"كل الشغل بريميوم وبخطوط بريميوم","en":"All work premium, with premium fonts","since":"2026-12-02"},{"ar":"ممنوع شراء أي اشتراكات بدون موافقته؛ أدوات القناة كلها مجانية","en":"No subscription purchases without his approval; channel tools all free","since":"2026-12-02"},{"ar":"لا فيديو يُعتمد قبل مراجعة أكاديمية وتقنية، ولا إحصائيات غير موثقة","en":"No video approved before academic + technical review; no undocumented statistics","since":"2026-12-02"},{"ar":"رسائل أولياء الأمور بتنسيق واتساب مع إيموجي وتوقيع المعلم المتفق عليه","en":"Parent messages WhatsApp-formatted with emojis and the agreed teacher signature","since":"2026-12-01"},{"ar":"قناة ويزو: لا شيء يدل عليه أو على شغله أو المدرسة","en":"Wizzu channel: nothing identifying him, his work or the school","since":"2026-12-07"},{"ar":"الرد على واتساب بالعربي المصري","en":"Reply on WhatsApp in Egyptian Arabic","since":"2026-11-27"},{"ar":"لوحة التحكم: تسجيل كل شغل أولاً بأول، بدون حذف صفوف، وبدون أسماء أو بيانات شخصية","en":"Dashboard: log all work as it happens, never delete rows, no names or personal info","since":"2026-12-08"},{"ar":"درجات الألعاب تُجمع عبر نماذج جوجل ويرسلها الطالب بنفسه","en":"Game scores collected via Google Forms submitted by the student","since":"2026-11-30"},{"ar":"القناة تغطي Family and Friends وTop Goal معاً، والانطلاقة بصف واحد","en":"Channel covers both Family and Friends and Top Goal; launch with one grade","since":"2026-12-02"}],"videos":[{"id":"WZ-001","ar":"حلقة فونكس قصيرة تجريبية (45-60 ثانية)","en":"Pilot phonics short (45-60s)","channel":"Wizzu","status":"building","preview":"","sources_ar":"محتوى أصلي + صوت Kokoro Bella","sources_en":"Original content + Kokoro Bella voice","rights":"ok"},{"id":"WZ-002","ar":"تجربة جودة Nexora AI","en":"Nexora AI quality test","channel":"Wizzu","status":"review","preview":"","sources_ar":"فيديو واحد للتقييم قبل الاعتماد","sources_en":"One video to evaluate before adoption","rights":"check"},{"id":"WZ-003","ar":"حلقة رابع التجريبية - Family and Friends","en":"G4 pilot - Family and Friends","channel":"Wizzu","status":"idea","preview":"","sources_ar":"بانتظار صور صفحات الدرس منه","sources_en":"Waiting on his lesson page photos","rights":"ok"},{"id":"WZ-004","ar":"حلقة رابع التجريبية - Top Goal","en":"G4 pilot - Top Goal","channel":"Wizzu","status":"idea","preview":"","sources_ar":"بانتظار صور صفحات الدرس منه","sources_en":"Waiting on his lesson page photos","rights":"ok"}],"accounts":[{"platform":"YouTube","handle":"Wizzu","status_ar":"قيد التأسيس","status_en":"In setup"},{"platform":"Canva Pro","handle":"personal account","status_ar":"نشط، غير مربوط بإنستنكت","status_en":"Active, not linked to Instinct"},{"platform":"Google (Drive/Forms/Sheets)","handle":"personal account","status_ar":"مربوط ويعمل","status_en":"Connected and working"},{"platform":"School platform","handle":"teacher account","status_ar":"نشط - الاختبارات والواجبات","status_en":"Active - exams and homework"},{"platform":"Google Classroom","handle":"teacher account","status_ar":"نشط","status_en":"Active"},{"platform":"Gemini AI Pro","handle":"subscription","status_ar":"مشترك، غير مربوط بإنستنكت","status_en":"Subscribed, not linked to Instinct"},{"platform":"NotebookLM / Gamma","handle":"-","status_ar":"غير مربوط","status_en":"Not connected"},{"platform":"Oxford Learner's Bookshelf","handle":"on his laptop","status_ar":"مصدر صفحات الكتب","status_en":"Source for book pages"},{"platform":"Microsoft Teams","handle":"ELO judging","status_ar":"استُخدم للتحكيم","status_en":"Used for judging"}],"tasks":[{"ar":"التحقق من ظهور نسخ الاختبار الست للطلاب","en":"Verify all 6 exam copies are student-visible","project":"exams","next_ar":"نُشرت كل النسخ الست وتأكد ظهورها","next_en":"All 6 copies published and confirmed visible","due":"2026-12-08 15:02","status":"done"},{"ar":"أوراق عمل رابع للترم الثاني (16 ورقة)","en":"G4 Semester-2 worksheets (16)","project":"worksheets","next_ar":"بانتظار إرساله مواد رابع","next_en":"Waiting for him to send the G4 material","due":"2026-12-24","status":"waiting"},{"ar":"حلقة ويزو التجريبية (فونكس قصير)","en":"Wizzu pilot episode (phonics short)","project":"wizzu","next_ar":"إنتاج بالـ Remotion ثم مراجعة أكاديمية وتقنية","next_en":"Produce in Remotion, then academic + technical review","due":"","status":"in-progress"},{"ar":"قرارات قناة ويزو المعلقة عليه","en":"Wizzu decisions pending on him","project":"wizzu","next_ar":"اختيار التميمة، الصوت العربي، صور صفحات الكتاب","next_en":"Mascot choice, Arabic voice, book page photos","due":"","status":"waiting"},{"ar":"نماذج المعلم الملهم الرسمية","en":"Official Inspiring Teacher forms file","project":"competition","next_ar":"بانتظار إرساله ملف النماذج","next_en":"Waiting for him to send the forms","due":"","status":"waiting"},{"ar":"كرت الاقتباس اليومي","en":"Daily quote card","project":"quotes","next_ar":"التالي اليوم 6:00 م","next_en":"Next one today 6:00 PM","due":"2026-12-08 18:00","status":"scheduled"},{"ar":"مراجعة ورقة عمل 15 الخميس","en":"Thursday Worksheet 15 review","project":"lessons","next_ar":"العروض والألعاب سلّمت مسبقاً","next_en":"Decks and games already delivered","due":"2026-12-10","status":"scheduled"},{"ar":"متابعة أسبوع 14 من خطة المسابقة","en":"Competition week-14 follow-up","project":"competition","next_ar":"تجهيز فقط أثناء أسبوع الاختبارات","next_en":"Prep only during exam week","due":"","status":"in-progress"}],"projects":[{"id":"wizzu","ar":"قناة ويزو التعليمية","en":"Wizzu YouTube channel","progress":35,"open_ar":"إنتاج الحلقة التجريبية وقرارات الهوية","open_en":"Pilot production and identity decisions","next_ar":"إنهاء تجربة Nexora والحلقة الأولى","next_en":"Finish the Nexora test and first episode"},{"id":"exams","ar":"اختبارات وواجبات منتصف الترم","en":"Midterm exams and homework","progress":90,"open_ar":"النسخ الست ظاهرة؛ متابعة حل الواجبات","open_en":"All 6 copies live; tracking homework solving","next_ar":"تقرير حل الواجبات","next_en":"Homework completion report"},{"id":"worksheets","ar":"أوراق عمل الترم الثاني","en":"Semester-2 worksheets","progress":50,"open_ar":"خامس سلّم؛ رابع بانتظار المواد","open_en":"G5 delivered; G4 awaiting material","next_ar":"استلام مواد رابع ثم الإنتاج","next_en":"Receive G4 material, then produce"},{"id":"competition","ar":"مسابقة المعلم الملهم","en":"Inspiring Teacher competition","progress":60,"open_ar":"النماذج الرسمية لم ترسل بعد","open_en":"Official forms not yet sent","next_ar":"تعبئة النماذج عند استلامها","next_en":"Fill forms when received"},{"id":"quotes","ar":"كروت الاقتباس اليومية","en":"Daily quote cards","progress":100,"open_ar":"عادة يومية قائمة","open_en":"Running daily habit","next_ar":"كرت اليوم 6:00 م","next_en":"Today's card 6:00 PM"},{"id":"lessons","ar":"تحضير الدروس رابع وخامس","en":"G4/G5 lesson materials","progress":90,"open_ar":"حصص اليوم قيد التجهيز","open_en":"Today's lessons in progress","next_ar":"تسليم فونكس رابع ودروس خامس","next_en":"Deliver G4 phonics and G5 lessons"},{"id":"attendance","ar":"نظام الحضور","en":"Attendance system","progress":100,"open_ar":"يعمل ويُستخدم يومياً","open_en":"Live and used daily","next_ar":"إضافة طلاب جدد عند الطلب","next_en":"Add new students on request"},{"id":"dashboard","ar":"لوحة التحكم هذه","en":"This dashboard","progress":95,"open_ar":"النسخة الأولى تُسلّم اليوم","open_en":"First version ships today","next_ar":"تحديث البيانات مع كل عمل جديد","next_en":"Update data with each new work item"},{"id":"school-admin","ar":"أعمال المدرسة الإدارية","en":"School admin work","progress":100,"open_ar":"تقارير وإعلانات دورية","open_en":"Recurring reports and notices","next_ar":"حسب الطلب","next_en":"As requested"}],"meta":{"built_at":"2026-12-09T00:25:00+03:00","owner_ar":"مستر محمد","owner_en":"Mr. Mohamed"}};
+window.__DATA__=window.__DATA__||__EMBEDDED;
+let D=window.__DATA__;
+let L='ar';
+const T={
+ title:{ar:'مركز قيادة النشاط',en:'Activity Command Center'},
+ subtitle:{ar:'كل شغلك من بيانات حقيقية، في مكان واحد',en:'All your work from real data, in one place'},
+ synced:{ar:'آخر مزامنة:',en:'Last synced:'},
+ timeline:{ar:'آخر الأحداث',en:'Recent activity'},
+ accounts:{ar:'الحسابات والمنصات',en:'Accounts and platforms'},
+ mmhint:{ar:'سحب للتحريك • عجلة للتقريب • اسحب العقد • اضغط للتفاصيل',en:'Drag to pan • wheel to zoom • drag nodes • click for details'},
+ search:{ar:'بحث…',en:'Search…'},
+ csv:{ar:'تصدير CSV',en:'Export CSV'},
+ footnote:{ar:'نسخة لقطة محلية من متجر بيانات إنستنكت — بلا تتبع أو تحليلات، ولا تعرض أي أسماء أو بيانات شخصية.',en:'Local snapshot of the Instinct data store — no tracking or analytics, no names or personal info shown.'},
+ tabs:{overview:{ar:'نظرة عامة',en:'Overview'},projects:{ar:'المشاريع',en:'Projects'},mindmap:{ar:'الخريطة الذهنية',en:'Mind Map'},videos:{ar:'خط الفيديوهات',en:'Videos Pipeline'},rules:{ar:'القواعد الثابتة',en:'Standing Rules'},log:{ar:'السجل',en:'Log'}},
+ kpi:{tasks:{ar:'مهام مفتوحة',en:'Open tasks',ic:'📋'},review:{ar:'فيديوهات قيد المراجعة',en:'Videos in review',ic:'🎬'},pub:{ar:'فيديوهات منشورة',en:'Videos published',ic:'🚀'},today:{ar:'طلبات اليوم',en:'Requests today',ic:'📥'}},
+ st:{done:{ar:'تم',en:'Done'},'in-progress':{ar:'قيد التنفيذ',en:'In progress'},waiting:{ar:'بانتظارك',en:'Waiting on you'},scheduled:{ar:'مجدول',en:'Scheduled'},blocked:{ar:'متعثر',en:'Blocked'},idea:{ar:'فكرة',en:'Idea'},script:{ar:'سيناريو',en:'Script'},building:{ar:'قيد الإنتاج',en:'Building'},review:{ar:'مراجعة',en:'Review'},approved:{ar:'معتمد',en:'Approved'},published:{ar:'منشور',en:'Published'}},
+ openItems:{ar:'عناصر مفتوحة',en:'Open items'},nextStep:{ar:'الخطوة التالية',en:'Next step'},reqs:{ar:'طلبات مرتبطة',en:'Related requests'},
+ rightsOk:{ar:'حقوق: سليمة',en:'Rights: clear'},rightsCheck:{ar:'حقوق: قيد الفحص',en:'Rights: checking'},noPreview:{ar:'لا معاينة بعد',en:'No preview yet'},
+ empty:{ar:'لا عناصر هنا بعد — تُملأ من بياناتك الحقيقية فقط',en:'Nothing here yet — filled only from your real data'},
+ all:{ar:'الكل',en:'All'},goals:{ar:'الأهداف',en:'Goals'},wholeMap:{ar:'كل المشاريع',en:'All projects'},
+ cols:{date:{ar:'التاريخ',en:'Date'},request:{ar:'الطلب',en:'Request'},status:{ar:'الحالة',en:'Status'},project:{ar:'المشروع',en:'Project'},owner:{ar:'المسؤول',en:'Owner'},notes:{ar:'ملاحظات',en:'Notes'}},
+ ownerAgent:{ar:'إنستنكت',en:'Instinct'},ownerUser:{ar:'أنت',en:'You'},since:{ar:'منذ',en:'Since'},due:{ar:'الاستحقاق',en:'Due'},tasksLbl:{ar:'المهام',en:'Tasks'},filesLbl:{ar:'روابط وملفات',en:'Linked files'},noLinks:{ar:'لا روابط محفوظة',en:'No saved links'}
+};
+const t=p=>p.split('.').reduce((o,k)=>o&&o[k],T)?.[L]??'';
+const tx=o=>typeof o==='string'?o:(o?.[L]??o?.en??'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pill(s){const m={done:'p-done','in-progress':'p-in-progress',waiting:'p-waiting',scheduled:'p-scheduled',blocked:'p-blocked',idea:'p-scheduled',script:'p-scheduled',building:'p-in-progress',review:'p-waiting',approved:'p-done',published:'p-done'};return `<span class="pill ${m[s]||'p-in-progress'}">${T.st[s]?.[L]||s}</span>`}
+function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('btnAr').classList.toggle('on',l==='ar');document.getElementById('btnEn').classList.toggle('on',l==='en');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-i-ph]').forEach(e=>e.placeholder=t(e.dataset.iPh));renderAll()}
+let curTab='overview';
+function showTab(id){curTab=id;document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.t===id));document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='pg-'+id));if(id==='mindmap')buildMap();if(id==='projects')setTimeout(()=>document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),60)}
+function countUp(el,to){let c=0;const step=Math.max(1,Math.round(to/28));const iv=setInterval(()=>{c+=step;if(c>=to){c=to;clearInterval(iv)}el.textContent=c},30)}
+function renderTabs(){document.getElementById('tabs').innerHTML=Object.keys(T.tabs).map(k=>`<button class="tab ${k===curTab?'on':''}" data-t="${k}" onclick="showTab('${k}')">${T.tabs[k][L]}</button>`).join('')}
+const EVT_IC={'done':'✓','in-progress':'◐','waiting':'⏳','scheduled':'🕒','blocked':'⚠'};
+function renderOverview(){
+ const reqs=D.requests;
+ const today=D.meta.built_at.slice(0,10);
+ const k={tasks:D.tasks.filter(x=>x.status!=='done').length,review:D.videos.filter(v=>v.status==='review').length,pub:D.videos.filter(v=>v.status==='published').length,today:reqs.filter(r=>r.date===today).length};
+ document.getElementById('kpis').innerHTML=['tasks','review','pub','today'].map(key=>`<div class="card kpi"><div class="ic">${T.kpi[key].ic}</div><div class="num" data-n="${k[key]}">0</div><div class="lbl">${T.kpi[key][L]}</div></div>`).join('');
+ document.querySelectorAll('.kpi .num').forEach(e=>countUp(e,+e.dataset.n));
+ const evts=[...reqs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,50);
+ document.getElementById('timeline').innerHTML=evts.map(e=>`<div class="evt" data-ic="${EVT_IC[e.status]||'•'}"><div>${esc(tx({ar:e.ar,en:e.en}))}</div><div class="tm">${e.date} • ${pill(e.status)}</div></div>`).join('')||`<div class="empty"><div class="big">🗂️</div>${t('empty')}</div>`;
+}
+function projName(id){const p=D.projects.find(p=>p.id===id);return p?tx(p):id}
+function renderProjects(){
+ document.getElementById('projgrid').innerHTML=D.projects.map(p=>{
+  const n=D.requests.filter(r=>r.project===p.id&&r.status!=='done').length;
+  return `<div class="card proj" onclick="openDrawer('${p.id}')"><h3>${esc(tx(p))}<span class="pct">${p.progress}%</span></h3>
+  <div class="bar"><i data-w="${p.progress}"></i></div>
+  <div class="meta">🔹 ${t('openItems')}: <b style="color:var(--txt)">${n}</b><br>➡️ ${t('nextStep')}: ${esc(tx({ar:p.next_ar,en:p.next_en}))}</div></div>`}).join('');
+ setTimeout(()=>document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),60);
+}
+function openDrawer(pid){
+ const p=D.projects.find(p=>p.id===pid);if(!p)return;
+ const rows=D.requests.filter(r=>r.project===pid).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('dwtitle').textContent=tx(p);
+ document.getElementById('dwbody').innerHTML=`<div class="ditem"><div class="d">${t('openItems')}</div>${esc(tx({ar:p.open_ar,en:p.open_en}))}<br><span style="color:var(--cyan)">➡️ ${esc(tx({ar:p.next_ar,en:p.next_en}))}</span></div>`+
+  (rows.map(r=>`<div class="ditem"><div class="d">${r.date} • ${r.owner==='user'?T.ownerUser[L]:T.ownerAgent[L]}</div><div>${esc(tx({ar:r.ar,en:r.en}))}</div><div style="margin-top:6px">${pill(r.status)}</div>${tx({ar:r.notes_ar,en:r.notes_en})?`<div class="d" style="margin-top:6px">${esc(tx({ar:r.notes_ar,en:r.notes_en}))}</div>`:''}</div>`).join('')||`<div class="empty">${t('empty')}</div>`);
+ document.getElementById('drawer').classList.add('on');
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('on')}
+
+/* Mind map */
+const STC={done:'#34D399','in-progress':'#22D3EE',waiting:'#FBBF24',scheduled:'#8B5CF6',blocked:'#F87171',idea:'#8B5CF6',building:'#22D3EE',review:'#FBBF24'};
+let mm={scale:1,x:0,y:0,nodes:[],links:[]};
+function mmTree(){
+ const pid=document.getElementById('mmsel').value;
+ const projs=pid==='all'?D.projects:D.projects.filter(p=>p.id===pid);
+ const root={id:'root',label:t('goals'),sub:'',status:'in-progress',level:0,children:[]};
+ projs.forEach(p=>{
+  const pn={id:p.id,label:tx(p),sub:p.progress+'%',status:p.progress>=100?'done':'in-progress',level:1,children:[],proj:p};
+  D.tasks.filter(x=>x.project===p.id).forEach((tk,i)=>{
+   const tn={id:p.id+'-t'+i,label:tx(tk),sub:tk.due||'',status:tk.status,level:2,children:[],task:tk};
+   tn.children.push({id:tn.id+'-n',label:'➡️ '+tx({ar:tk.next_ar,en:tk.next_en}),sub:t('nextStep'),status:tk.status,level:3,children:[],note:true});
+   tn.children.push({id:tn.id+'-f',label:'📎 '+t('noLinks'),sub:t('filesLbl'),status:'done',level:3,children:[],note:true});
+   pn.children.push(tn);
+  });
+  if(!pn.children.length)pn.children.push({id:p.id+'-e',label:t('empty'),sub:'',status:'done',level:2,children:[],note:true});
+  root.children.push(pn);
+ });
+ return root;
+}
+function layout(root){
+ const nodes=[],links=[];
+ const R=[0,215,170,128];
+ function place(n,x,y,ang0,ang1){
+  n.x=x;n.y=y;nodes.push(n);
+  const vis=n.collapsed?[]:n.children;
+  vis.forEach((c,i)=>{
+   const a=vis.length===1?(ang0+ang1)/2:ang0+(ang1-ang0)*(i/(vis.length-1));
+   const r=R[c.level]||110;
+   const cx=x+Math.cos(a)*r,cy=y+Math.sin(a)*r;
+   links.push([n,c]);place(c,cx,cy,a-Math.PI/3.2,a+Math.PI/3.2);
+  });
+ }
+ place(root,0,0,0,Math.PI*2);
+ mm.nodes=nodes;mm.links=links;
+}
+function buildMap(){
+ const sel=document.getElementById('mmsel');
+ if(!sel.options.length)sel.innerHTML=`<option value="all">${t('wholeMap')}</option>`+D.projects.map(p=>`<option value="${p.id}">${esc(tx(p))}</option>`).join('');
+ [...sel.options].forEach(o=>o.textContent=o.value==='all'?t('wholeMap'):tx(D.projects.find(p=>p.id===o.value)));
+ mm.selPid=sel.value;
+ layout(mmTree());drawMap();
+}
+function drawMap(){
+ const g=document.getElementById('mmroot');
+ const st=document.getElementById('mmstage');
+ {const r=st.getBoundingClientRect();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;mm.nodes.forEach(n=>{x0=Math.min(x0,n.x-70);x1=Math.max(x1,n.x+70);y0=Math.min(y0,n.y-70);y1=Math.max(y1,n.y+70)});mm.scale=Math.min(1,(r.width-40)/(x1-x0),(r.height-40)/(y1-y0));mm.x=r.width/2-(x0+x1)/2*mm.scale;mm.y=r.height/2-(y0+y1)/2*mm.scale}
+ g.setAttribute('transform',`translate(${mm.x},${mm.y}) scale(${mm.scale})`);
+ g.innerHTML=mm.links.map(([a,b])=>`<path class="mmlink" d="M${a.x},${a.y} C${(a.x+b.x)/2},${a.y} ${(a.x+b.x)/2},${b.y} ${b.x},${b.y}"/>`).join('')+
+ mm.nodes.map(n=>{
+  const c=STC[n.status]||'#22D3EE';
+  const rad=n.level===0?46:n.level===1?34:n.level===2?26:20;
+  const lbl=n.label.length>26?n.label.slice(0,25)+'…':n.label;
+  const exp=n.children.length?`<circle cx="${rad-4}" cy="${-rad+4}" r="8" fill="#0d1424" stroke="${c}" class="exp" data-exp="${n.id}"/><text x="${rad-4}" y="${-rad+7}" font-size="9" fill="${c}" data-exp="${n.id}" style="pointer-events:none">${n.collapsed?'+':'−'}</text>`:'';
+  return `<g class="mmnode" data-id="${n.id}" transform="translate(${n.x},${n.y})">
+   <circle r="${rad}" fill="rgba(11,17,32,.95)" stroke="${c}" stroke-width="2" style="filter:drop-shadow(0 0 8px ${c}66)"/>
+   ${n.level===0?`<circle r="${rad-6}" fill="none" stroke="url(#g1)" stroke-width="1" opacity=".6"/>`:''}
+   <text y="${n.level===0?2:rad+14}" font-size="${n.level===0?13:11}">${esc(lbl)}</text>
+   ${n.sub?`<text class="sub2" y="${n.level===0?16:rad+25}">${esc(n.sub)}</text>`:''}
+   ${exp}</g>`}).join('');
+ g.querySelectorAll('.mmnode').forEach(el=>{
+  el.addEventListener('pointerdown',ev=>{ev.stopPropagation();mm.drag=el;mm.moved=false;el.setPointerCapture(ev.pointerId)});
+ });
+ g.querySelectorAll('[data-exp]').forEach(el=>el.addEventListener('click',ev=>{ev.stopPropagation();const n=mm.nodes.find(x=>x.id===el.dataset.exp);n.collapsed=!n.collapsed;layout(keepCollapse());drawMap()}));
+}
+function keepCollapse(){const st={};mm.nodes.forEach(n=>st[n.id]=n.collapsed);const r=mmTree();(function w(n){n.collapsed=st[n.id]||false;n.children.forEach(w)})(r);return r}
+function nodeDetail(n){
+ const d=document.getElementById('mmdetail');
+ let h=`<b>${esc(n.label)}</b><br>`;
+ if(n.proj){h+=`${t('openItems')}: ${esc(tx({ar:n.proj.open_ar,en:n.proj.open_en}))}<br>➡️ ${esc(tx({ar:n.proj.next_ar,en:n.proj.next_en}))}<br>`}
+ if(n.task){h+=`➡️ ${esc(tx({ar:n.task.next_ar,en:n.task.next_en}))}${n.task.due?`<br>📅 ${t('due')}: ${n.task.due}`:''}<br>`}
+ h+=pill(n.status);
+ d.innerHTML=h;d.style.display='block';
+}
+(function(){
+ const st=document.getElementById('mmstage');
+ let pan=null;
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('.mmnode')||e.target.closest('#mmdetail'))return;pan={x:e.clientX,y:e.clientY,ox:mm.x,oy:mm.y};st.setPointerCapture(e.pointerId)});
+ st.addEventListener('pointermove',e=>{
+  if(pan){mm.x=pan.ox+(e.clientX-pan.x);mm.y=pan.oy+(e.clientY-pan.y);document.getElementById('mmroot').setAttribute('transform',`translate(${mm.x},${mm.y}) scale(${mm.scale})`)}
+  else if(mm.drag){const pt=svgPt(e);const n=mm.nodes.find(x=>x.id===mm.drag.dataset.id);if(n){n.x=pt.x;n.y=pt.y;mm.moved=true;redrawLive()}}
+ });
+ st.addEventListener('pointerup',e=>{
+  if(pan)pan=null;
+  else if(mm.drag){if(!mm.moved){const n=mm.nodes.find(x=>x.id===mm.drag.dataset.id);if(n)nodeDetail(n)}mm.drag=null}
+ });
+ st.addEventListener('wheel',e=>{e.preventDefault();mm.scale=Math.min(2.4,Math.max(.4,mm.scale*(e.deltaY<0?1.1:0.9)));document.getElementById('mmroot').setAttribute('transform',`translate(${mm.x},${mm.y}) scale(${mm.scale})`)},{passive:false});
+ function svgPt(e){const svg=document.getElementById('mmsvg');const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=document.getElementById('mmroot').getScreenCTM().inverse();return p.matrixTransform(m)}
+ function redrawLive(){const g=document.getElementById('mmroot');g.innerHTML=mm.links.map(([a,b])=>`<path class="mmlink" d="M${a.x},${a.y} C${(a.x+b.x)/2},${a.y} ${(a.x+b.x)/2},${b.y} ${b.x},${b.y}"/>`).join('')+mm.nodes.map(n=>{const c=STC[n.status]||'#22D3EE';const rad=n.level===0?46:n.level===1?34:n.level===2?26:20;const lbl=n.label.length>26?n.label.slice(0,25)+'…':n.label;return `<g class="mmnode" data-id="${n.id}" transform="translate(${n.x},${n.y})"><circle r="${rad}" fill="rgba(11,17,32,.95)" stroke="${c}" stroke-width="2"/><text y="${n.level===0?2:rad+14}" font-size="${n.level===0?13:11}">${esc(lbl)}</text></g>`}).join('');g.querySelectorAll('.mmnode').forEach(el=>{el.addEventListener('pointerdown',ev=>{ev.stopPropagation();mm.drag=el;mm.moved=false;el.setPointerCapture(ev.pointerId)})})}
+})();
+
+/* Videos kanban */
+function renderKanban(){
+ const cols=['idea','script','building','review','approved','published'];
+ const el=document.getElementById('kanban');
+ el.innerHTML=cols.map(c=>{
+  const vs=D.videos.filter(v=>v.status===c);
+  return `<div class="kcol"><h4>${T.st[c][L]}<span>${vs.length}</span></h4>`+
+  (vs.map(v=>`<div class="kcard"><div class="vid">${v.id} • ${esc(v.channel)}</div><div>${esc(tx({ar:v.ar,en:v.en}))}</div>
+   <div class="src">${esc(tx({ar:v.sources_ar,en:v.sources_en}))}</div>
+   <div class="src">${v.preview?`🔗 <a href="${esc(v.preview)}" style="color:var(--cyan)">${esc(v.preview)}</a>`:t('noPreview')}</div>
+   <span class="rights ${v.rights==='ok'?'r-ok':'r-check'}">${v.rights==='ok'?t('rightsOk'):t('rightsCheck')}</span></div>`).join('')
+  ||`<div class="empty" style="padding:18px">${t('empty')}</div>`)+`</div>`}).join('');
+}
+/* Standing rules */
+function renderRules(){
+ const q=(document.getElementById('ruleq').value||'').toLowerCase();
+ const rows=D.instructions.filter(r=>!q||r.ar.includes(q)||r.en.toLowerCase().includes(q));
+ document.getElementById('rules').innerHTML=rows.map((r,i)=>`<div class="rule"><div class="n">${i+1}</div><div>${esc(tx(r))}<div class="sn">${t('since')} ${r.since}</div></div></div>`).join('')||`<div class="empty"><div class="big">🔍</div>${t('empty')}</div>`;
+}
+/* Log */
+function renderLog(){
+ const q=(document.getElementById('logq').value||'').toLowerCase();
+ const fs=document.getElementById('logstatus').value,fp=document.getElementById('logproj').value;
+ const rows=D.requests.filter(r=>(!fs||r.status===fs)&&(!fp||r.project===fp)&&(!q||r.ar.includes(q)||r.en.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('loghead').innerHTML=['date','request','status','project','owner','notes'].map(k=>`<th>${T.cols[k][L]}</th>`).join('');
+ document.getElementById('logbody').innerHTML=rows.map(r=>`<tr><td style="white-space:nowrap">${r.date}</td><td>${esc(tx({ar:r.ar,en:r.en}))}</td><td>${pill(r.status)}</td><td>${esc(projName(r.project))}</td><td>${r.owner==='user'?T.ownerUser[L]:T.ownerAgent[L]}</td><td style="color:var(--dim)">${esc(tx({ar:r.notes_ar,en:r.notes_en}))}</td></tr>`).join('')||`<tr><td colspan="6"><div class="empty">${t('empty')}</div></td></tr>`;
+ const ss=document.getElementById('logstatus');
+ ss.innerHTML=`<option value="">${t('all')}: ${T.cols.status[L]}</option>`+['done','in-progress','waiting','scheduled','blocked'].map(s=>`<option value="${s}" ${s===fs?'selected':''}>${T.st[s][L]}</option>`).join('');
+ const sp=document.getElementById('logproj');
+ sp.innerHTML=`<option value="">${t('all')}: ${T.cols.project[L]}</option>`+D.projects.map(p=>`<option value="${p.id}" ${p.id===fp?'selected':''}>${esc(tx(p))}</option>`).join('');
+}
+function csv(){
+ const head=['date','request','status','project','owner','notes'];
+ const rows=D.requests.map(r=>[r.date,r.en,r.status,r.project,r.owner,(r.notes_en||'').replace(/"/g,'""')]);
+ const out='﻿'+head.join(',')+'\n'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download='activity-log.csv';a.click();
+}
+/* Sync: tries to re-read data.json every 60s; falls back to embedded snapshot when opened as a file */
+function stamp(){const d=new Date(D.meta.built_at);document.getElementById('synctime').textContent=d.toLocaleString(L==='ar'?'ar-EG':'en-GB',{dateStyle:'medium',timeStyle:'short'})}
+async function resync(){
+ try{const r=await fetch('data.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const nd=await r.json();if(nd&&nd.meta&&nd.meta.built_at!==D.meta.built_at){D=nd;renderAll()}}catch(e){/* file:// snapshot mode */}
+}
+setInterval(resync,60000);
+function renderAccounts(){
+ document.getElementById('accounts').innerHTML=D.accounts.map(a=>`<div class="card" style="padding:13px 15px"><div style="font-size:12.5px;font-weight:700">${esc(a.platform)}</div><div style="font-size:11px;color:var(--violet);margin:3px 0">@${esc(a.handle)}</div><div style="font-size:11px;color:var(--dim)">${esc(tx({ar:a.status_ar,en:a.status_en}))}</div></div>`).join('')||`<div class="empty">${t('empty')}</div>`;
+}
+function renderAll(){renderAccounts();renderTabs();stamp();renderOverview();renderProjects();renderKanban();renderRules();renderLog();if(curTab==='mindmap')buildMap()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+setLang('ar');showTab('overview');
+</script>
+</body>
+</html>
